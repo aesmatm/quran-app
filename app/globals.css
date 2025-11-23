@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0f172a;
+  --foreground: #f1f5f9;
 }
 
 @theme inline {
@@ -10,17 +10,497 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-arabic: var(--font-arabic);
+  --font-amiri: var(--font-amiri);
+  --font-amiri-quran: var(--font-amiri-quran);
+  --font-cairo: var(--font-cairo);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-cairo), var(--font-arabic), 'Cairo', 'Noto Sans Arabic', Arial, Helvetica, sans-serif;
+  direction: rtl;
+  text-align: right;
+}
+
+/* Arabic font - Cairo as primary, with fallbacks */
+.arabic-text {
+  font-family: var(--font-cairo), var(--font-arabic), 'Cairo', 'Noto Sans Arabic', 'Tajawal', 'Almarai', Arial, sans-serif;
+  font-feature-settings: 'liga' 1, 'kern' 1;
+  text-rendering: optimizeLegibility;
+}
+
+/* Quranic text - Amiri font specifically for verse text */
+.quranic-text {
+  font-family: 'Amiri', var(--font-amiri-quran), var(--font-amiri), 'Amiri Quran', 'Traditional Arabic', 'Arabic Typesetting', serif !important;
+  font-feature-settings: 'liga' 1, 'kern' 1, 'calt' 1;
+  text-rendering: optimizeLegibility;
+  font-size: inherit;
+  line-height: 2.4;
+  letter-spacing: 0.03em;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Name highlight animation */
+@keyframes gentle-glow {
+  0%, 100% {
+    text-shadow: 0 0 20px rgba(251, 191, 36, 0.3), 0 0 40px rgba(251, 191, 36, 0.2);
+    filter: brightness(1);
+  }
+  50% {
+    text-shadow: 0 0 30px rgba(251, 191, 36, 0.5), 0 0 60px rgba(251, 191, 36, 0.3), 0 0 80px rgba(251, 191, 36, 0.1);
+    filter: brightness(1.1);
+  }
+}
+
+.name-highlight {
+  animation: gentle-glow 4s ease-in-out infinite;
+  letter-spacing: 0.05em;
+}
+
+/* Islamic Patterns and Decorations */
+.islamic-pattern {
+  background-image: 
+    repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(251, 191, 36, 0.03) 10px, rgba(251, 191, 36, 0.03) 20px),
+    repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(251, 191, 36, 0.03) 10px, rgba(251, 191, 36, 0.03) 20px);
+  background-size: 40px 40px;
+}
+
+.islamic-border {
+  position: relative;
+  border: 2px solid rgba(251, 191, 36, 0.2);
+  border-radius: 12px;
+}
+
+.islamic-border::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, rgba(251, 191, 36, 0.3), rgba(251, 191, 36, 0.1), rgba(251, 191, 36, 0.3));
+  border-radius: 12px;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.islamic-border:hover::before {
+  opacity: 1;
+}
+
+/* Floating Animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+@keyframes float-reverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(20px) rotate(-5deg);
+  }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+.float-animation-reverse {
+  animation: float-reverse 8s ease-in-out infinite;
+}
+
+/* Islamic Geometric Pattern */
+.geometric-pattern {
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(251, 191, 36, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(251, 191, 36, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 20%, rgba(251, 191, 36, 0.05) 0%, transparent 50%);
+  background-size: 200% 200%;
+  animation: pattern-move 20s ease infinite;
+}
+
+@keyframes pattern-move {
+  0%, 100% {
+    background-position: 0% 0%, 100% 100%, 50% 50%;
+  }
+  50% {
+    background-position: 100% 100%, 0% 0%, 100% 0%;
+  }
+}
+
+/* Islamic Frame */
+.islamic-frame {
+  position: relative;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(30, 41, 59, 0.8));
+  border-radius: 16px;
+  border: 2px solid rgba(251, 191, 36, 0.3);
+  box-shadow: 
+    0 0 20px rgba(251, 191, 36, 0.1),
+    inset 0 0 20px rgba(251, 191, 36, 0.05);
+}
+
+.islamic-frame::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.islamic-frame::after {
+  content: '◊';
+  position: absolute;
+  top: -12px;
+  right: 20px;
+  color: rgba(251, 191, 36, 0.4);
+  font-size: 24px;
+  background: rgb(15, 23, 42);
+  padding: 0 8px;
+}
+
+/* Glow Effect - Only on hover */
+.islamic-glow {
+  transition: box-shadow 0.3s ease;
+}
+
+.hover\:islamic-glow:hover {
+  box-shadow: 
+    0 0 20px rgba(251, 191, 36, 0.5),
+    0 0 40px rgba(251, 191, 36, 0.3),
+    0 0 60px rgba(251, 191, 36, 0.2);
+}
+
+/* Pulse Animation */
+@keyframes islamic-pulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.islamic-pulse {
+  animation: islamic-pulse 3s ease-in-out infinite;
+}
+
+/* Shimmer Effect */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.islamic-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(251, 191, 36, 0.1),
+    transparent
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 3s infinite;
+}
+
+/* Decorative Corner */
+.decorative-corner {
+  position: relative;
+}
+
+.decorative-corner::before,
+.decorative-corner::after {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid rgba(251, 191, 36, 0.3);
+}
+
+.decorative-corner::before {
+  top: -2px;
+  right: -2px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.decorative-corner::after {
+  bottom: -2px;
+  left: -2px;
+  border-right: none;
+  border-top: none;
+}
+
+/* Mobile Touch Fixes */
+button, select, a {
+  -webkit-tap-highlight-color: rgba(251, 191, 36, 0.3);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button:active, select:active {
+  transform: scale(0.98);
+}
+
+/* Ensure interactive elements are clickable */
+button[disabled] {
+  pointer-events: none;
+}
+
+button:not([disabled]) {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* Verse Highlight Animations */
+@keyframes verse-glow {
+  0%, 100% {
+    opacity: 0.6;
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.2), 0 0 40px rgba(251, 191, 36, 0.1);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 30px rgba(251, 191, 36, 0.4), 0 0 60px rgba(251, 191, 36, 0.2), 0 0 80px rgba(251, 191, 36, 0.1);
+  }
+}
+
+@keyframes verse-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes verse-pulse-border {
+  0%, 100% {
+    border-color: rgba(251, 191, 36, 0.4);
+    opacity: 1;
+  }
+  50% {
+    border-color: rgba(251, 191, 36, 0.7);
+    opacity: 0.8;
+  }
+}
+
+@keyframes verse-number-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.7), 0 0 30px rgba(251, 191, 36, 0.4);
+  }
+}
+
+.verse-number-pulse {
+  animation: verse-number-pulse 1.5s ease-in-out infinite;
+}
+
+/* Ensure verse number text is always visible - override any conflicting styles */
+.verse-number-display {
+  color: #fef3c7 !important;
+  -webkit-text-fill-color: #fef3c7 !important;
+  background: none !important;
+  background-clip: initial !important;
+  -webkit-background-clip: initial !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+  line-height: 1 !important;
+  font-size: 1rem !important;
+  font-weight: bold !important;
+}
+
+.verse-number-pulse .verse-number-display {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Word highlight animation */
+@keyframes word-gold-highlight {
+  0%, 100% {
+    background: linear-gradient(120deg, rgba(251, 191, 36, 0.3) 0%, rgba(251, 191, 36, 0.5) 50%, rgba(251, 191, 36, 0.3) 100%);
+    color: #fef3c7;
+    text-shadow: 0 0 10px rgba(251, 191, 36, 0.6), 0 0 20px rgba(251, 191, 36, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    background: linear-gradient(120deg, rgba(251, 191, 36, 0.6) 0%, rgba(251, 191, 36, 0.9) 50%, rgba(251, 191, 36, 0.6) 100%);
+    color: #fef3c7;
+    text-shadow: 0 0 15px rgba(251, 191, 36, 0.8), 0 0 30px rgba(251, 191, 36, 0.6), 0 0 45px rgba(251, 191, 36, 0.4);
+    transform: scale(1.05);
+  }
+}
+
+.word-highlight-gold {
+  animation: word-gold-highlight 1s ease-in-out infinite;
+  background: linear-gradient(120deg, rgba(251, 191, 36, 0.4) 0%, rgba(251, 191, 36, 0.7) 50%, rgba(251, 191, 36, 0.4) 100%);
+  color: #fef3c7 !important;
+  text-shadow: 0 0 12px rgba(251, 191, 36, 0.7), 0 0 25px rgba(251, 191, 36, 0.5);
+  padding: 0.1em 0.2em;
+  border-radius: 4px;
+  display: inline-block;
+  position: relative;
+  z-index: 5;
+  -webkit-text-fill-color: #fef3c7 !important;
+}
+
+@keyframes verse-text-glow {
+  0%, 100% {
+    text-shadow: 
+      0 0 15px rgba(251, 191, 36, 0.7),
+      0 0 25px rgba(251, 191, 36, 0.5),
+      0 0 35px rgba(251, 191, 36, 0.3),
+      0 0 45px rgba(251, 191, 36, 0.2);
+    filter: brightness(1.15);
+  }
+  50% {
+    text-shadow: 
+      0 0 20px rgba(251, 191, 36, 0.9),
+      0 0 35px rgba(251, 191, 36, 0.7),
+      0 0 50px rgba(251, 191, 36, 0.5),
+      0 0 65px rgba(251, 191, 36, 0.3);
+    filter: brightness(1.25);
+  }
+}
+
+@keyframes verse-text-highlight {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: -200% 50%;
+  }
+}
+
+.verse-text-highlight-wrapper {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 20%,
+    rgba(251, 191, 36, 0.3) 30%,
+    rgba(251, 191, 36, 0.5) 40%,
+    rgba(251, 191, 36, 0.6) 50%,
+    rgba(251, 191, 36, 0.5) 60%,
+    rgba(251, 191, 36, 0.3) 70%,
+    transparent 80%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: verse-text-highlight 3s linear infinite;
+  color: rgba(251, 191, 36, 0.9);
+  text-shadow: 
+    0 0 10px rgba(251, 191, 36, 0.5),
+    0 0 20px rgba(251, 191, 36, 0.3);
+}
+
+.verse-text-highlight-wrapper::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 20%,
+    rgba(251, 191, 36, 0.4) 30%,
+    rgba(251, 191, 36, 0.6) 40%,
+    rgba(251, 191, 36, 0.7) 50%,
+    rgba(251, 191, 36, 0.6) 60%,
+    rgba(251, 191, 36, 0.4) 70%,
+    transparent 80%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: verse-text-highlight 3s linear infinite;
+  z-index: -1;
+  filter: blur(2px);
+}
+
+.verse-text-highlight {
+  position: relative;
+}
+
+.verse-highlight-glow {
+  animation: verse-glow 2s ease-in-out infinite;
+}
+
+.verse-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(251, 191, 36, 0.1),
+    rgba(251, 191, 36, 0.2),
+    rgba(251, 191, 36, 0.1),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: verse-shimmer 3s linear infinite;
+}
+
+.verse-pulse-border {
+  animation: verse-pulse-border 2s ease-in-out infinite;
+}
+
+.verse-number-pulse {
+  animation: verse-number-pulse 1.5s ease-in-out infinite;
+}
+
+.verse-text-glow {
+  animation: verse-text-glow 2s ease-in-out infinite;
+}
+
+/* Fix for verse number visibility - ensure text is always visible */
+.verse-number-text {
+  color: inherit !important;
+  -webkit-text-fill-color: initial !important;
+  background-clip: initial !important;
+  -webkit-background-clip: initial !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+}
+
+/* Override any text-fill-color that might hide verse numbers */
+div[class*="inline-flex"] span.verse-number-text,
+span[class*="inline-flex"] span.verse-number-text {
+  color: inherit !important;
+  -webkit-text-fill-color: initial !important;
+  background: none !important;
+  background-clip: initial !important;
+  -webkit-background-clip: initial !important;
 }
