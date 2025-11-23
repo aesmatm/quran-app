@@ -38,9 +38,31 @@ export async function generateMetadata({ params }: PageProps) {
       };
     }
 
+    const dedicationText = `هذا العمل خالص لوجه الله تعالى، وصدقة جارية على روح المرحومة بإذن الله تعالى / فايزه محمد حسن. نسأل الله أن يتقبلها قبولاً حسناً، ويجعل القرآن نوراً لها في قبرها وشفيعاً لها يوم القيامة. اللهم اغفر لها وارحمها، وعافها واعف عنها، وأكرم نزلها ووسع مدخلها. اللهم اجعل قبرها روضة من رياض الجنة ولا تجعله حفرة من حفر النار. آمـــــــــين. فضلاً، لا تنسوها من صالح دعواتكم وإهدائها الفاتحة.`;
+
     return {
       title: `${surah.name_arabic} - ${surah.name_simple} | القرآن الكريم`,
-      description: `Read ${surah.name_simple} (${surah.name_arabic}) - ${surah.verses_count} verses`,
+      description: `${dedicationText} اقرأ سورة ${surah.name_simple} (${surah.name_arabic}) - ${surah.verses_count} آية`,
+      keywords: [
+        `سورة ${surah.name_arabic}`,
+        `Surah ${surah.name_simple}`,
+        `${surah.name_simple}`,
+        "القرآن الكريم",
+        "Quran",
+        "فايزه محمد حسن",
+        "صدقة جارية"
+      ],
+      openGraph: {
+        title: `${surah.name_arabic} - ${surah.name_simple} | القرآن الكريم`,
+        description: `${dedicationText} اقرأ سورة ${surah.name_simple} (${surah.name_arabic})`,
+        type: "website",
+        locale: "ar",
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: `${surah.name_arabic} - ${surah.name_simple}`,
+        description: `${dedicationText} اقرأ سورة ${surah.name_simple}`,
+      },
     };
   } catch {
     return {
